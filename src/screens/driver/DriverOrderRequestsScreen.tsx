@@ -123,10 +123,10 @@ export default function DriverOrderRequestsScreen() {
 
       <View style={styles.metaRow}>
         <Text style={styles.metaText}>
-          {item.estimatedDistance?.toFixed(1) || '0.0'} km
+          {Number(item.estimatedDistance || 0).toFixed(1)} km
         </Text>
         <Text style={styles.metaText}>
-          {Math.round((item.estimatedDuration || 0) / 60)} min
+          {Math.round(Number(item.estimatedDuration || 0) / 60)} min
         </Text>
         <Text style={styles.metaText}>
           {item.customer?.name || 'Customer'}

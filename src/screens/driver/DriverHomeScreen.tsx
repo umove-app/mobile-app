@@ -442,7 +442,7 @@ export default function DriverHomeScreen() {
       <View style={styles.orderFooter}>
         <View style={styles.orderInfo}>
           <Text style={styles.orderInfoText}>
-            Distance {order.estimatedDistance?.toFixed(1) || '0.0'} km | Duration {Math.round((order.estimatedDuration || 0) / 60)} min
+            Distance {Number(order.estimatedDistance || 0).toFixed(1)} km | Duration {Math.round(Number(order.estimatedDuration || 0) / 60)} min
           </Text>
         </View>
       </View>

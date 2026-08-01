@@ -9,7 +9,15 @@
       "distribution": "internal"
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL_DEV": "https://api-production-1d26.up.railway.app/api/v1",
+        "EXPO_PUBLIC_API_BASE_URL_PROD": "https://api-production-1d26.up.railway.app/api/v1",
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY": "AIzaSyCMTn2uAM5HvptAEz7PffOCVBFYjoD7OY0",
+        "EXPO_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_test_fa1e2da5f2702fc9f7cf6a16faccf295f3c61651",
+        "EXPO_PUBLIC_WEBSOCKET_URL_DEV": "https://api-production-1d26.up.railway.app",
+        "EXPO_PUBLIC_WEBSOCKET_URL_PROD": "https://api-production-1d26.up.railway.app"
+      }
     },
     "production": {
       "autoIncrement": true

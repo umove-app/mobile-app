@@ -18,6 +18,7 @@ import { router } from 'expo-router';
 import { Colors, Typography, Spacing } from '../../constants/theme';
 import { useOrderStore } from '../../store/order.store';
 import { orderService } from '../../services/order.service';
+import { OrderType } from '../../types/api.types';
 
 /** Shape returned by orderService.getVehicleTypes(). */
 interface VehicleTypeOption {
@@ -68,7 +69,16 @@ export default function VehicleSelectionScreen() {
     setIsLoading(true);
     try {
       // Get available vehicles
-      const vehicleTypes = await orderService.getVehicleTypes();
+      const allVehicleTypes = await orderService.getVehicleTypes();
+
+      // Passenger rides can't use cargo-only vehicles (Mini Van, Pickup Truck).
+      const excludedForPassenger = ['mini van', 'pickup truck'];
+      const vehicleTypes =
+        orderType === OrderType.PASSENGER
+          ? allVehicleTypes.filter(
+              (v) => !excludedForPassenger.includes(v.name.trim().toLowerCase()),
+            )
+          : allVehicleTypes;
 
       // Get price quotes for each vehicle
       const vehiclesWithPrices: VehicleOption[] = await Promise.all(
@@ -221,7 +231,7 @@ export default function VehicleSelectionScreen() {
                     isSelected && styles.detailValueSelected,
                   ]}
                 >
-                  {item.distance.toFixed(1)} km
+                  {Number(item.distance || 0).toFixed(1)} km
                 </Text>
               </View>
             )}

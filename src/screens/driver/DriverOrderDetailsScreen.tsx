@@ -294,11 +294,11 @@ export default function DriverOrderDetailsScreen() {
           <View style={styles.tripMeta}>
             <View style={styles.tripMetaItem}>
               <Text style={styles.tripMetaLabel}>Distance</Text>
-              <Text style={styles.tripMetaValue}>{order.estimatedDistance?.toFixed(1)} km</Text>
+              <Text style={styles.tripMetaValue}>{Number(order.estimatedDistance || 0).toFixed(1)} km</Text>
             </View>
             <View style={styles.tripMetaItem}>
               <Text style={styles.tripMetaLabel}>Duration</Text>
-              <Text style={styles.tripMetaValue}>{Math.round((order.estimatedDuration || 0) / 60)} min</Text>
+              <Text style={styles.tripMetaValue}>{Math.round(Number(order.estimatedDuration || 0) / 60)} min</Text>
             </View>
             <View style={styles.tripMetaItem}>
               <Text style={styles.tripMetaLabel}>Type</Text>

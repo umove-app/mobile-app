@@ -30,18 +30,18 @@ interface TripTypeOption {
 
 const TRIP_TYPES: TripTypeOption[] = [
   {
-    type: OrderType.PASSENGER,
-    icon: '👤',
-    title: 'Passenger Transport',
-    description: 'Book a ride for yourself or others',
-    gradient: [Colors.primary[600], Colors.primary[400]],
-  },
-  {
     type: OrderType.GOODS,
     icon: '📦',
-    title: 'Goods Delivery',
+    title: 'Package Delivery',
     description: 'Send packages and items across the city',
     gradient: [Colors.secondary[600], Colors.secondary[400]],
+  },
+  {
+    type: OrderType.PASSENGER,
+    icon: '👤',
+    title: 'Passenger Ride',
+    description: 'Book a ride for yourself or others',
+    gradient: [Colors.primary[600], Colors.primary[400]],
   },
 ];
 
@@ -70,11 +70,13 @@ export default function TripTypeScreen() {
 
   const renderTripType = (option: TripTypeOption) => {
     const isSelected = selectedType === option.type;
+    // Passenger transport is shown as a smaller, secondary card.
+    const isCompact = option.type === OrderType.PASSENGER;
 
     return (
       <TouchableOpacity
         key={option.type}
-        style={styles.tripTypeCard}
+        style={[styles.tripTypeCard, isCompact && styles.tripTypeCardCompact]}
         onPress={() => handleSelectType(option.type)}
         activeOpacity={0.8}
       >
@@ -84,6 +86,7 @@ export default function TripTypeScreen() {
           end={{ x: 1, y: 1 }}
           style={[
             styles.tripTypeGradient,
+            isCompact && styles.tripTypeGradientCompact,
             isSelected && styles.tripTypeSelected,
           ]}
         >
@@ -93,8 +96,10 @@ export default function TripTypeScreen() {
             </View>
           )}
 
-          <View style={styles.tripTypeIcon}>
-            <Text style={styles.iconText}>{option.icon}</Text>
+          <View style={[styles.tripTypeIcon, isCompact && styles.tripTypeIconCompact]}>
+            <Text style={[styles.iconText, isCompact && styles.iconTextCompact]}>
+              {option.icon}
+            </Text>
           </View>
 
           <Text style={styles.tripTypeTitle}>{option.title}</Text>
@@ -215,8 +220,10 @@ const styles = StyleSheet.create({
   },
   tripTypesContainer: {
     gap: Spacing.lg,
+    alignItems: 'center',
   },
   tripTypeCard: {
+    width: '100%',
     borderRadius: 20,
     overflow: 'hidden',
     shadowColor: Colors.gray[900],
@@ -225,11 +232,21 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 8,
   },
+  // Smaller, secondary card (passenger ride) — narrower than the primary card.
+  tripTypeCardCompact: {
+    width: '80%',
+    alignSelf: 'center',
+  },
   tripTypeGradient: {
     padding: Spacing.lg,
     alignItems: 'center',
     minHeight: 150,
     position: 'relative',
+  },
+  // Smaller, secondary card (passenger transport).
+  tripTypeGradientCompact: {
+    padding: Spacing.md,
+    minHeight: 110,
   },
   tripTypeSelected: {
     borderWidth: 3,
@@ -260,8 +277,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: Spacing.sm,
   },
+  tripTypeIconCompact: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    marginBottom: Spacing.xs,
+  },
   iconText: {
     fontSize: 28,
+  },
+  iconTextCompact: {
+    fontSize: 22,
   },
   tripTypeTitle: {
     fontSize: Typography.fontSizes.lg,

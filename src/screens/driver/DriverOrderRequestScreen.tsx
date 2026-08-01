@@ -163,13 +163,13 @@ export default function DriverOrderRequestScreen() {
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Distance</Text>
             <Text style={styles.summaryValue}>
-              {order.estimatedDistance?.toFixed(1) || '0.0'} km
+              {Number(order.estimatedDistance || 0).toFixed(1)} km
             </Text>
           </View>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Duration</Text>
             <Text style={styles.summaryValue}>
-              {Math.round((order.estimatedDuration || 0) / 60)} min
+              {Math.round(Number(order.estimatedDuration || 0) / 60)} min
             </Text>
           </View>
         </View>
