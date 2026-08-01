@@ -94,10 +94,15 @@ export default function OrderConfirmationScreen() {
     setShowScrollHint(distanceToBottom > 40);
   };
 
-  const paymentMode =
-    isGoods && payOnDelivery
-      ? OrderPaymentMode.PAY_ON_DELIVERY
-      : OrderPaymentMode.PREPAID;
+  // Payment mode:
+  //  - Passenger rides are paid AFTER the ride (PAY_ON_DELIVERY): no upfront
+  //    payment; the customer pays once the driver completes the ride.
+  //  - Package delivery: prepaid by default, or pay-on-delivery if chosen.
+  const paymentMode = !isGoods
+    ? OrderPaymentMode.PAY_ON_DELIVERY
+    : payOnDelivery
+    ? OrderPaymentMode.PAY_ON_DELIVERY
+    : OrderPaymentMode.PREPAID;
 
   const handleConfirmOrder = async () => {
     if (!pickupLocation || !deliveryLocation || !selectedVehicleId) {
@@ -368,11 +373,11 @@ export default function OrderConfirmationScreen() {
             </View>
           ) : (
             <View style={styles.paymentMethod}>
-              <Text style={styles.paymentIcon}>💳</Text>
+              <Text style={styles.paymentIcon}>🏁</Text>
               <View style={styles.paymentInfo}>
-                <Text style={styles.paymentText}>Pay now to confirm</Text>
+                <Text style={styles.paymentText}>Pay after your ride</Text>
                 <Text style={styles.paymentSubtext}>
-                  Passenger trips are paid before pickup via Paystack
+                  You&apos;ll pay via Paystack once the driver completes the trip
                 </Text>
               </View>
             </View>

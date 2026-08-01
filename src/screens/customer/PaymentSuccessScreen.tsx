@@ -3,7 +3,7 @@
  * Display payment confirmation and trip receipt
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -16,6 +16,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing } from '../../constants/theme';
 import { useOrderStore } from '../../store/order.store';
+import RatingModal from '../../components/ui/RatingModal';
 
 export default function PaymentSuccessScreen() {
   const params = useLocalSearchParams();
@@ -25,6 +26,7 @@ export default function PaymentSuccessScreen() {
   const { activeOrder, clearOrderCreation } = useOrderStore();
   const scaleAnim = React.useRef(new Animated.Value(0)).current;
   const fadeAnim = React.useRef(new Animated.Value(0)).current;
+  const [showRating, setShowRating] = useState(false);
 
   useEffect(() => {
     // Success animation
@@ -40,6 +42,10 @@ export default function PaymentSuccessScreen() {
         useNativeDriver: true,
       }),
     ]).start();
+
+    // Prompt the customer to rate their experience after payment succeeds.
+    const t = setTimeout(() => setShowRating(true), 1200);
+    return () => clearTimeout(t);
   }, []);
 
   const handleDone = () => {
@@ -189,6 +195,12 @@ export default function PaymentSuccessScreen() {
           </LinearGradient>
         </TouchableOpacity>
       </View>
+
+      <RatingModal
+        visible={showRating}
+        onClose={() => setShowRating(false)}
+        subtitle="How was your trip with UMove?"
+      />
     </View>
   );
 }

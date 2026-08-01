@@ -71,8 +71,8 @@ export default function VehicleSelectionScreen() {
       // Get available vehicles
       const allVehicleTypes = await orderService.getVehicleTypes();
 
-      // Passenger rides can't use cargo-only vehicles (Mini Van, Pickup Truck).
-      const excludedForPassenger = ['mini van', 'pickup truck'];
+      // Passenger rides can't use cargo-only vehicles (Mini Van, Pickup Truck, Truck).
+      const excludedForPassenger = ['mini van', 'pickup truck', 'truck'];
       const vehicleTypes =
         orderType === OrderType.PASSENGER
           ? allVehicleTypes.filter(

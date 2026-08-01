@@ -3,7 +3,7 @@
  * Display completed trip details and proceed to payment
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -16,19 +16,13 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Colors, Typography, Spacing } from '../../constants/theme';
 import { useOrderStore } from '../../store/order.store';
-import RatingModal from '../../components/ui/RatingModal';
 
 export default function TripSummaryScreen() {
   const { activeOrder, pickupLocation, deliveryLocation, distance, duration } = useOrderStore();
   const [driverRating, setDriverRating] = useState(0);
-  const [showRating, setShowRating] = useState(false);
 
-  // Prompt for a rating shortly after the completed-trip summary appears.
-  useEffect(() => {
-    const t = setTimeout(() => setShowRating(true), 800);
-    return () => clearTimeout(t);
-  }, []);
-
+  // Rating is prompted AFTER payment (on the payment-success screen), so the
+  // customer completes payment first — matching standard ride-hailing flows.
   const handleProceedToPayment = () => {
     router.push('/customer/payment');
   };
@@ -210,12 +204,6 @@ export default function TripSummaryScreen() {
           </LinearGradient>
         </TouchableOpacity>
       </View>
-
-      <RatingModal
-        visible={showRating}
-        onClose={() => setShowRating(false)}
-        subtitle="How was your trip with UMove?"
-      />
     </View>
   );
 }
